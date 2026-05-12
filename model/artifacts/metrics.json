@@ -1,0 +1,8 @@
+{
+  "roc_auc": 0.9917,
+  "accuracy": 0.99,
+  "fraud_precision": 1.0,
+  "fraud_recall": 0.4118,
+  "total_train_samples": 8000,
+  "total_test_samples": 2000
+}

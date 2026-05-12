@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "Fraud Risk Scoring API",
+    "description": "Fintech Transaction Risk Scoring API — by Aman Yahya Khan",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Model Info",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/model/info"
+      }
+    },
+    {
+      "name": "Score Transaction — Legitimate",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/score",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"V1\": 0.0, \"V2\": 0.0, \"V3\": 0.0, \"V4\": 0.0,\n  \"V5\": 0.0, \"V6\": 0.0, \"V7\": 0.0, \"V8\": 0.0,\n  \"V9\": 0.0, \"V10\": 0.0, \"V11\": 0.0, \"V12\": 0.0,\n  \"V13\": 0.0, \"V14\": 0.0, \"V15\": 0.0, \"V16\": 0.0,\n  \"V17\": 0.0, \"V18\": 0.0, \"V19\": 0.0, \"V20\": 0.0,\n  \"V21\": 0.0, \"V22\": 0.0, \"V23\": 0.0, \"V24\": 0.0,\n  \"V25\": 0.0, \"V26\": 0.0, \"V27\": 0.0, \"V28\": 0.0,\n  \"Amount\": 49.99,\n  \"Time\": 3600.0\n}"
+        }
+      }
+    },
+    {
+      "name": "Score Transaction — High Risk",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/score",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"V1\": -5.0, \"V2\": 3.2, \"V3\": -8.0, \"V4\": 4.5,\n  \"V5\": -2.1, \"V6\": 1.8, \"V7\": -3.3, \"V8\": 2.0,\n  \"V9\": -1.5, \"V10\": 3.7, \"V11\": -2.8, \"V12\": 4.1,\n  \"V13\": -0.9, \"V14\": -10.0, \"V15\": 1.2, \"V16\": -2.0,\n  \"V17\": 3.5, \"V18\": -1.0, \"V19\": 0.8, \"V20\": -0.5,\n  \"V21\": 1.1, \"V22\": -0.3, \"V23\": 0.6, \"V24\": -0.2,\n  \"V25\": 0.4, \"V26\": -0.1, \"V27\": 0.9, \"V28\": -0.4,\n  \"Amount\": 2499.99,\n  \"Time\": 50000.0\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Transactions (page 1)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/transactions?page=1&page_size=10",
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "page_size", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Transactions — Filter HIGH risk",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/transactions?risk_level=HIGH",
+          "query": [{ "key": "risk_level", "value": "HIGH" }]
+        }
+      }
+    },
+    {
+      "name": "Export CSV (all transactions)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/export"
+      }
+    },
+    {
+      "name": "Export CSV — HIGH risk only",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/export?risk_level=HIGH",
+          "query": [{ "key": "risk_level", "value": "HIGH" }]
+        }
+      }
+    }
+  ]
+}
